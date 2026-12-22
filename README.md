@@ -35,7 +35,7 @@ I worked for two years on the validation of **Smart Metering solutions and power
 | `04_data_integrity` | **CRC** rejects a flipped bit · an **energy index going down** is refused and flagged · a **duplicate** frame is stored once |
 | `tests/unit` (Pytest) | CRC, energy register, link model, range, routing, hop limit, determinism, concentrator rules |
 
-**Last run: 14 Robot tests (19 scenarios with the data-driven ones) + 15 Pytest tests, all passing · 3/3 mutants killed.**
+**Last run: 15 Robot tests (20 scenarios with the data-driven ones) + 15 Pytest tests, all passing · 3/3 mutants killed.**
 
 ### Example: a bench test in Robot Framework
 ```robotframework
