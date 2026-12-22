@@ -33,6 +33,12 @@ Noise Near One Meter Does Not Cut The Rest Of The Grid
     Run Collection Campaign
     Success Rate Should Be At Least    95
 
+Collection Under 15 dB Of Noise Still Fits The Time Budget
+    [Tags]    performance
+    Inject Noise    15
+    Run Collection Campaign
+    Campaign Should Take Less Than    30
+
 *** Keywords ***
 Under Noise Success Rate Should Be At Least
     [Arguments]    ${noise_db}    ${minimum}
