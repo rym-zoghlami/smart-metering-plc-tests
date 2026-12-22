@@ -1,0 +1,31 @@
+name: Smart Metering tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Unit tests (pytest)
+        run: pytest -q
+      - name: Bench / acceptance tests (Robot Framework)
+        run: robot --pythonpath . --outputdir results tests/acceptance
+      - name: Mutation check (the tests must catch broken safety rules)
+        run: python tests/mutation_check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: robot-report
+          path: |
+            results/report.html
+            results/log.html
