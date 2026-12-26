@@ -58,9 +58,9 @@ The logic lives in `benchgui/bench.py` with **no Qt in it**, so every rule is un
 | `03_topology_changes` | The mesh **heals** when a relay meter disappears · long lines use **multi-hop** routes · a meter beyond the **hop limit** is reported unreachable · a moved meter gets a new route |
 | `04_data_integrity` | **CRC** rejects a flipped bit · an **energy index going down** is refused and flagged · a **duplicate** frame is stored once |
 | `tests/unit` (Pytest) | CRC, energy register, link model, range, routing, hop limit, determinism, concentrator rules |
-| `tests/unit` – bench configurator | wiring rules (short-circuit between phases, attenuator on two branches, loop, out of range, unfed row) · PLC level = attenuators crossed · lowest-loss path · noise and impulsive bursts · relays follow the wiring · save/load round trip · ping campaign matches expected PER · scenario restores the bench · headless window tests (connect, error blocks apply, verify mode) |
+| `tests/unit` – bench configurator | wiring rules (short-circuit between phases, attenuator on two branches, loop, out of range, unfed row) · PLC level = attenuators crossed · lowest-loss path · noise and impulsive bursts · relays follow the wiring · save/load round trip · ping campaign matches expected PER · scenario restores the bench · PER back to clean once the noise stops · headless window tests (connect, error blocks apply, verify mode) |
 
-**Last run: 15 Robot tests (20 scenarios with the data-driven ones) + 45 Pytest tests (15 simulator, 30 bench configurator), all passing · 3/3 mutants killed.**
+**Last run: 15 Robot tests (20 scenarios with the data-driven ones) + 46 Pytest tests (15 simulator, 31 bench configurator), all passing · 3/3 mutants killed.**
 
 ### Example: a bench test in Robot Framework
 ```robotframework
