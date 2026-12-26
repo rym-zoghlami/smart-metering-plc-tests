@@ -15,9 +15,13 @@ jobs:
         with:
           python-version: '3.11'
           cache: pip
-      - run: pip install -r requirements.txt
-      - name: Unit tests (pytest)
+      - name: System libraries for headless Qt
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3
+      - run: pip install -r requirements.txt -r requirements-gui.txt
+      - name: Unit tests (pytest, incl. headless GUI tests)
         run: pytest -q
+        env:
+          QT_QPA_PLATFORM: offscreen
       - name: Bench / acceptance tests (Robot Framework)
         run: robot --pythonpath . --outputdir results tests/acceptance
       - name: Mutation check (the tests must catch broken safety rules)
