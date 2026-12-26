@@ -149,3 +149,11 @@ def test_per_vs_snr_curve_is_monotonic(bus):
     pts = per_vs_snr(bus, "P2-R1")
     pers = [per for _, per in pts]
     assert pers == sorted(pers, reverse=True) and len(pts) > 20
+
+
+def test_stopping_the_noise_brings_the_per_back_to_its_clean_value(bus):
+    clean = {r: bus.row_link(r).per for r in ("P1-R3", "P2-R1")}
+    bus.noise["LISN4"] = Noise("white", 0)
+    assert all(bus.row_link(r).per > clean[r] for r in clean)
+    del bus.noise["LISN4"]
+    assert {r: bus.row_link(r).per for r in clean} == clean
