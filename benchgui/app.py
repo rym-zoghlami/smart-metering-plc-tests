@@ -236,7 +236,7 @@ class BenchCanvas(QGraphicsView):
                     wave.quadTo(QPointF(x + lw + 9 + i * 6, y + (0 if i % 2 else 16)),
                                 QPointF(x + lw + 12 + i * 6, y + 8))
                 sc.addPath(wave, QPen(BAD_C, 2)).setZValue(4)
-                self._text(x + lw + 28, y + 26, f"{nz.kind} {nz.level_dbm:g} dBm", BAD_C, size=7)
+                self._text(x + lw + 36, y + 28, f"{nz.kind} {nz.level_dbm:g} dBm", BAD_C, size=7)
 
         stack: dict[str, float] = {}
         level_boxes: dict[tuple[str, int], QRectF] = {}
